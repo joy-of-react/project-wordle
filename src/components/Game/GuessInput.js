@@ -1,8 +1,8 @@
 import React from 'react';
 
+const GuessInput = ({ disabled, handleSubmitGuess }) => {
+    const [ tentativeGuess, setTentativeGuess ] = React.useState('');
 
-const GuessInput = ({ handleSubmitGuess }) => {
-    const [tentativeGuess, setTentativeGuess] = React.useState('');
     return (
         <form onSubmit={(event) => {
             event.preventDefault();
@@ -12,15 +12,14 @@ const GuessInput = ({ handleSubmitGuess }) => {
                 return;
             }
             console.log({tentativeGuess})
-            
             handleSubmitGuess(tentativeGuess);
             setTentativeGuess('');
         }}
         className="guess-input-wrapper">
             <label htmlFor="guess-input">Enter guess:</label>
-            <input required id="guess-input" type="text" minLength={5} maxLength={5} value={tentativeGuess} onChange={event => setTentativeGuess(event.target.value.toUpperCase())} pattern="[a-zA-Z]{5}"
+            <input disabled={disabled} required id="guess-input" type="text" minLength={5} maxLength={5} value={tentativeGuess} onChange={event => setTentativeGuess(event.target.value.toUpperCase())} pattern="[a-zA-Z]{5}"
   title="5 letter word" />
-        </form>
+        </form>   
     )
 };
 

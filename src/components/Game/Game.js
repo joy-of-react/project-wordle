@@ -1,8 +1,11 @@
 import React from 'react';
 import GuessInput from "./GuessInput";
+import LostBanner from './LostBanner';
+import WonBanner from './WonBanner';
 
 import { sample } from '../../utils';
 import { WORDS } from '../../data';
+import { NUM_OF_GUESSES_ALLOWED } from '../../constants';
 
 import GuessResults from './GuessResults';
 
@@ -13,15 +16,28 @@ console.info({ answer });
 
 function Game() {
   const [guessList, setGuessList] = React.useState([]);
+  const [ gameStatus, setGameStatus ] = React.useState('running');
 
+  const numOfAttempts = guessList.length;
   const updateGuessList = (guess) => {
-    setGuessList([...guessList, guess]);
+    const nextGuesses = [...guessList, guess];
+    if(guess === answer) {
+      setGameStatus('won');
+    } else if (nextGuesses.length >= NUM_OF_GUESSES_ALLOWED) {
+      setGameStatus('lost');
+    }
+    setGuessList(nextGuesses);
   };
 
   return (
     <>
+    {gameStatus}
       <GuessResults guessList={guessList} answer={answer} />
-      <GuessInput handleSubmitGuess={updateGuessList} />
+      <GuessInput disabled={gameStatus !== 'running'} handleSubmitGuess={updateGuessList} />
+      
+      {gameStatus === 'won' && (<WonBanner numOfGuesses={numOfAttempts} />)}
+      {gameStatus === 'lost' && (<LostBanner answer={answer} />)}
+     
     </>
     );
 }
