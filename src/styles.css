@@ -141,6 +141,7 @@ h1 {
 }
 
 .guess-input-wrapper {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -162,18 +163,12 @@ h1 {
 }
 
 .banner {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
   width: 100%;
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 32px;
+  max-width: 500px;
+  margin: 0 auto 16px auto;
+  padding: 16px;
   text-align: center;
-  animation: slideUp 750ms cubic-bezier(0, 0.72, 0.24, 1.02);
-  border-radius: 4px 4px 0px 0px;
-  will-change: transform;
+  border-radius: 8px;
 }
 
 .happy.banner {
