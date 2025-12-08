@@ -1,11 +1,12 @@
 import { useState } from "react";
 
-function GameInput({ handleGuess }) {
+function GameInput({ disabled, handleGuess }) {
   const [guess, setGuess] = useState("");
 
   const onSubmit = (e) => {
     e.preventDefault();
-    console.log("submitted with: ", guess);
+    if (guess.length < 5) return;
+
     handleGuess(guess);
     setGuess("");
   };
@@ -15,6 +16,7 @@ function GameInput({ handleGuess }) {
       <label htmlFor="guess-input">Enter guess:</label>
       <input
         id="guess-input"
+        disabled={disabled}
         minLength={5}
         maxLength={5}
         onChange={(e) => setGuess(e.target.value.toUpperCase())}
