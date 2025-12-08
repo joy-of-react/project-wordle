@@ -1,9 +1,9 @@
 import { useState } from "react";
 
+import { checkGuess } from "../../game-helpers";
 import GameInput from "../GuessInput";
 import Guess from "../Guess";
-import { range } from "../../utils";
-import { sample } from "../../utils";
+import { range, sample } from "../../utils";
 import { WORDS } from "../../data";
 import { EMPTY_GUESS, NUM_OF_GUESSES_ALLOWED } from "../../constants";
 
@@ -15,7 +15,10 @@ console.info({ answer });
 function Game() {
   const [guesses, setGuesses] = useState(
     range(NUM_OF_GUESSES_ALLOWED).map(() => {
-      return { label: EMPTY_GUESS, id: crypto.randomUUID() };
+      return {
+        letters: EMPTY_GUESS,
+        id: crypto.randomUUID(),
+      };
     })
   );
 
@@ -26,8 +29,13 @@ function Game() {
       return;
     }
 
+    const guessResults = checkGuess(guess, answer);
+
     const newGuesses = [...guesses];
-    newGuesses[currentGuess] = { ...newGuesses[currentGuess], label: guess };
+    newGuesses[currentGuess] = {
+      ...newGuesses[currentGuess],
+      letters: guessResults,
+    };
     setGuesses(newGuesses);
     setCurrentGuess((prevNumOfGuesses) => prevNumOfGuesses + 1);
   };
