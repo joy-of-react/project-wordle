@@ -1,11 +1,12 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
-function GameInput() {
+function GameInput({ handleGuess }) {
   const [guess, setGuess] = useState("");
 
   const onSubmit = (e) => {
     e.preventDefault();
     console.log("submitted with: ", guess);
+    handleGuess(guess);
     setGuess("");
   };
 
