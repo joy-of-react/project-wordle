@@ -1,8 +1,10 @@
 import { useState } from "react";
 
+import Banner from "../Banner";
 import { checkGuess } from "../../game-helpers";
 import GameInput from "../GuessInput";
 import Guess from "../Guess";
+import Keyboard from "../Keyboard";
 import { range, sample } from "../../utils";
 import { WORDS } from "../../data";
 import { EMPTY_GUESS, NUM_OF_GUESSES_ALLOWED } from "../../constants";
@@ -23,6 +25,8 @@ function Game() {
   );
 
   const [currentGuess, setCurrentGuess] = useState(0);
+  const [winState, setWinState] = useState("");
+  const [guessedLetters, setGuessedLetters] = useState([]);
 
   const handleGuess = (guess) => {
     if (currentGuess >= NUM_OF_GUESSES_ALLOWED) {
@@ -36,8 +40,24 @@ function Game() {
       ...newGuesses[currentGuess],
       letters: guessResults,
     };
+    const newLetters = { ...guessedLetters };
+
+    guessResults.forEach((charData) => {
+      newLetters[charData.letter] = charData.status;
+    });
+
     setGuesses(newGuesses);
     setCurrentGuess((prevNumOfGuesses) => prevNumOfGuesses + 1);
+    setGuessedLetters(newLetters);
+    updateWinState(guess);
+  };
+
+  const updateWinState = (lastGuess) => {
+    if (lastGuess === answer) {
+      setWinState("happy");
+    } else if (currentGuess + 1 >= NUM_OF_GUESSES_ALLOWED) {
+      setWinState("sad");
+    }
   };
 
   return (
@@ -49,8 +69,12 @@ function Game() {
       </div>
       <GameInput
         handleGuess={handleGuess}
-        disabled={currentGuess >= NUM_OF_GUESSES_ALLOWED}
+        disabled={currentGuess >= NUM_OF_GUESSES_ALLOWED || winState !== ""}
       />
+      {winState ? (
+        <Banner status={winState} tries={currentGuess} correctAnswer={answer} />
+      ) : null}
+      <Keyboard guessedLetters={guessedLetters} />
     </>
   );
 }

@@ -107,6 +107,26 @@ h1 {
   font-size: 2rem;
 }
 
+.keyboard {
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.keyboard-row {
+  display: flex;
+  gap: 6px;
+}
+
+.cell.keyboard-key {
+  min-width: 35px;
+}
+
 /*
   Round the corners for the 4 cells at the very corners of
   the game board
@@ -174,6 +194,7 @@ h1 {
   animation: slideUp 750ms cubic-bezier(0, 0.72, 0.24, 1.02);
   border-radius: 4px 4px 0px 0px;
   will-change: transform;
+  z-index: 1;
 }
 
 .happy.banner {
