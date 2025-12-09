@@ -1,20 +1,25 @@
 import { useState } from "react";
 
-import Banner from "../Banner";
 import { checkGuess } from "../../game-helpers";
 import GameInput from "../GuessInput";
+import GameOverBanner from "../GameOverBanner";
 import Guess from "../Guess";
 import Keyboard from "../Keyboard";
 import { range, sample } from "../../utils";
 import { WORDS } from "../../data";
 import { EMPTY_GUESS, NUM_OF_GUESSES_ALLOWED } from "../../constants";
 
-// Pick a random word on every pageload.
-const answer = sample(WORDS);
-// To make debugging easier, we'll log the solution in the console.
-console.info({ answer });
-
 function Game() {
+  const [answer, setAnswer] = useState(() => {
+    // Pick a random word on every pageload.
+    const newAnswer = sample(WORDS);
+
+    // To make debugging easier, we'll log the solution in the console.
+    console.info({ newAnswer });
+
+    return newAnswer;
+  });
+
   const [guesses, setGuesses] = useState(
     range(NUM_OF_GUESSES_ALLOWED).map(() => {
       return {
@@ -60,6 +65,21 @@ function Game() {
     }
   };
 
+  const handleRestart = () => {
+    const newAnswer = sample(WORDS);
+    console.info({ newAnswer });
+    setAnswer(newAnswer);
+    setGuesses(
+      range(NUM_OF_GUESSES_ALLOWED).map(() => ({
+        letters: EMPTY_GUESS,
+        id: crypto.randomUUID(),
+      }))
+    );
+    setCurrentGuess(0);
+    setWinState("");
+    setGuessedLetters([]);
+  };
+
   return (
     <>
       <div className="guess-results">
@@ -72,7 +92,12 @@ function Game() {
         disabled={currentGuess >= NUM_OF_GUESSES_ALLOWED || winState !== ""}
       />
       {winState ? (
-        <Banner status={winState} tries={currentGuess} correctAnswer={answer} />
+        <GameOverBanner
+          status={winState}
+          tries={currentGuess}
+          correctAnswer={answer}
+          handleRestart={handleRestart}
+        />
       ) : null}
       <Keyboard guessedLetters={guessedLetters} />
     </>

@@ -1,6 +1,6 @@
 import React from "react";
 
-function Banner({ status, tries, correctAnswer }) {
+function GameOverBanner({ correctAnswer, handleRestart, status, tries }) {
   const bannerClass = `${status} banner`;
 
   let message = null;
@@ -22,8 +22,11 @@ function Banner({ status, tries, correctAnswer }) {
   return (
     <div className={bannerClass}>
       <p>{message}</p>
+      <button className="restart-button" onClick={handleRestart}>
+        Restart Game
+      </button>
     </div>
   );
 }
 
-export default Banner;
+export default GameOverBanner;

@@ -206,6 +206,17 @@ h1 {
   color: white;
 }
 
+.restart-button {
+  color: black;
+  margin-top: 16px;
+  padding: 8px 16px;
+  font-size: 1rem;
+  background: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
 .visually-hidden {
   position: absolute;
   overflow: hidden;
