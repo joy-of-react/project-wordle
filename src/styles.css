@@ -230,3 +230,38 @@ h1 {
     transform: translateY(0%);
   }
 }
+
+@keyframes smooth-bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0); /* On the ground */
+  }
+  40% {
+    transform: translateY(-30px); /* First, highest bounce */
+  }
+  60% {
+    transform: translateY(-15px); /* Second, lower bounce */
+  }
+  90% {
+    transform: translateY(-5px); /* Final, smallest bounce */
+  }
+}
+
+.guess.active .cell:nth-child(1) {
+  animation: smooth-bounce 600ms ease-in-out;
+}
+
+.guess.active .cell:nth-child(2) {
+  animation: smooth-bounce 600ms ease-in-out 150ms;
+}
+
+.guess.active .cell:nth-child(3) {
+  animation: smooth-bounce 600ms ease-in-out 300ms;
+}
+
+.guess.active .cell:nth-child(4) {
+  animation: smooth-bounce 600ms ease-in-out 450ms;
+}
+
+.guess.active .cell:nth-child(5) {
+  animation: smooth-bounce 600ms ease-in-out 600ms;
+}
