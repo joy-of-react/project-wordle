@@ -15,7 +15,7 @@ function Game() {
 	const [newGuess, setNewGuess] = React.useState("");
 	const [guessCount, setGuessCount] = React.useState(0);
 	const [guesses, setGuesses] = React.useState(
-		range(0, NUM_OF_GUESSES_ALLOWED).map(() => null)
+		range(0, NUM_OF_GUESSES_ALLOWED).map(() => null),
 	);
 	const [isWon, setIsWon] = React.useState(false);
 
@@ -65,6 +65,8 @@ function Game() {
 					id="guess-input"
 					type="text"
 					value={newGuess}
+					pattern="[a-zA-Z]{5}"
+					title="5 letter word"
 					onChange={(event) => {
 						setNewGuess(event.target.value);
 					}}
